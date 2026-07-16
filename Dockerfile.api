@@ -1,0 +1,28 @@
+# ==============================================================================
+# Dockerfile - API FastAPI
+# ==============================================================================
+FROM python:3.11-slim
+
+LABEL maintainer="PoC KYC Fraud Prevention"
+LABEL description="API FastAPI para análise de crédito e KYC com LangGraph"
+
+# Define o diretório de trabalho dentro do container
+WORKDIR /app
+
+# Copia e instala as dependências primeiro (aproveita o cache do Docker)
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copia todo o código-fonte
+COPY src/ ./src/
+COPY docs/ ./docs/
+
+# Cria arquivo __init__.py se necessário
+RUN touch src/__init__.py
+
+# Expõe a porta da API
+EXPOSE 8000
+
+# Comando de inicialização da API
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

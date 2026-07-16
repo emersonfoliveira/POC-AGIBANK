@@ -1,0 +1,44 @@
+# ==============================================================================
+# .gitignore - PoC Prevenção à Fraude e KYC
+# ==============================================================================
+
+# Variáveis de ambiente (NUNCA commitar!)
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Streamlit
+.streamlit/secrets.toml
+
+# LangGraph / LangFuse cache
+.langfuse/
+.langgraph/
+
+# Logs
+*.log
+logs/
+
+# Docker volumes
+data/

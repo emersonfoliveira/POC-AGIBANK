@@ -1,0 +1,73 @@
+version: "3.9"
+
+# ==============================================================================
+# Docker Compose - PoC Prevenção à Fraude e KYC Bancário
+# ==============================================================================
+# Sobe dois serviços:
+#   - api: Backend FastAPI (porta 8000)
+#   - frontend: Interface Streamlit (porta 8501)
+#
+# Para iniciar: docker-compose up --build
+# Para encerrar: docker-compose down
+# ==============================================================================
+
+services:
+
+  # ============================================================================
+  # Serviço 1: API FastAPI (Backend)
+  # ============================================================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: kyc_fraud_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=production
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    volumes:
+      # Monta o diretório /docs para que o RAG leia as políticas de compliance
+      - ./docs:/app/docs:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - kyc_network
+
+  # ============================================================================
+  # Serviço 2: Frontend Streamlit
+  # ============================================================================
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: kyc_fraud_frontend
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      # Aponta o frontend para a API dentro da rede Docker
+      - API_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - kyc_network
+
+# ==============================================================================
+# Rede interna Docker para comunicação entre os serviços
+# ==============================================================================
+networks:
+  kyc_network:
+    driver: bridge
+    name: kyc_fraud_network

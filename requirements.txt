@@ -1,0 +1,39 @@
+# ==============================================================================
+# DEPENDÊNCIAS - PoC Prevenção à Fraude e KYC
+# ==============================================================================
+
+# --- Framework Web (API) ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.18
+
+# --- Frontend ---
+streamlit>=1.41.0
+requests>=2.32.0
+
+# --- LangGraph e LangChain Core ---
+langgraph>=0.2.65
+langchain>=0.3.14
+langchain-core>=0.3.29
+
+# --- LLM: Google Gemini ---
+langchain-google-genai>=2.0.8
+google-generativeai>=0.8.3
+
+# --- RAG (Embeddings e Recuperação Local) ---
+langchain-community>=0.3.14
+faiss-cpu>=1.9.0
+langchain-huggingface>=0.1.2
+sentence-transformers>=3.3.1
+
+# --- MCP (Model Context Protocol) ---
+mcp>=1.28.0
+
+# --- Observabilidade ---
+langfuse>=2.57.0
+
+# --- Utilitários ---
+python-dotenv>=1.0.1
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+httpx>=0.28.0

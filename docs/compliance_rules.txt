@@ -1,0 +1,64 @@
+================================================================================
+POLÍTICAS DE COMPLIANCE E RISCO DE CRÉDITO - BANCO DIGITAL SEGURO
+Versão: 2.1 | Data: Janeiro de 2025 | Classificação: Interno
+================================================================================
+
+1. OBJETIVO
+-----------
+Este documento define as regras e políticas para avaliação de risco e concessão
+de crédito/onboarding de novos clientes, em conformidade com as regulamentações
+do Banco Central do Brasil (Resolução CMN nº 4.557) e as diretrizes internas
+do Comitê de Risco.
+
+2. CRITÉRIOS DE PONTUAÇÃO DE CRÉDITO (SCORE)
+---------------------------------------------
+O sistema de pontuação de crédito utiliza a escala de 0 a 1000 pontos e é
+calculado com base em histórico de pagamentos, dívidas ativas, renda declarada,
+tempo de relacionamento com o mercado financeiro e consistência cadastral.
+
+2.1 CLASSIFICAÇÃO DE RISCO E DECISÃO AUTOMATIZADA:
+   - SCORE ACIMA DE 700 (>700):
+       Classificação: RISCO BAIXO
+       Decisão: APROVAÇÃO AUTOMÁTICA
+       Ação: O sistema aprova o onboarding e o limite de crédito inicial
+             automaticamente, sem necessidade de revisão humana.
+             
+   - SCORE ENTRE 500 E 700 (500 <= SCORE <= 700):
+       Classificação: RISCO MÉDIO
+       Decisão: REQUER REVISÃO HUMANA (Human-in-the-Loop)
+       Ação: O processo é pausado e escalado para um analista de risco sênior.
+             O analista deve verificar manualmente as divergências apontadas
+             pelo sistema investigador antes de tomar uma decisão.
+             
+   - SCORE ABAIXO DE 500 (<500):
+       Classificação: RISCO ALTO
+       Decisão: RECUSA IMEDIATA
+       Ação: O sistema recusa o onboarding automaticamente. O cliente deve
+             ser informado sobre os canais de contestação disponíveis.
+
+3. DIVERGÊNCIAS CADASTRAIS
+--------------------------
+Qualquer divergência detectada nas informações cadastrais (CPF, nome, CEP,
+renda, etc.) deve ser registrada e anexada ao processo de análise. Em casos
+de risco médio, divergências cadastrais são fator agravante e devem ser
+comunicadas ao analista responsável pela revisão manual.
+
+4. COMPLIANCE E REGULAMENTAÇÃO
+-------------------------------
+Todos os processos de onboarding devem estar em conformidade com:
+- Lei nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD)
+- Resolução CMN nº 4.557 (Gestão de Riscos)
+- Circular BACEN nº 3.978 (Prevenção à Lavagem de Dinheiro)
+- Normativa SUSEP nº 66 (Controles Internos)
+
+5. AUDITORIA E RASTREABILIDADE
+--------------------------------
+Todas as decisões, sejam automáticas ou manuais, devem ser registradas com:
+- Timestamp da decisão
+- Score utilizado como base
+- Nome do analista (em casos de revisão humana)
+- Justificativa da decisão
+
+================================================================================
+FIM DO DOCUMENTO
+================================================================================
