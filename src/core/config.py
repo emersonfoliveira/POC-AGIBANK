@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     # LLM - Google Gemini
     # -------------------------------------------------------------------------
     google_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-flash-latest"
 
     # -------------------------------------------------------------------------
     # Observabilidade - LangFuse

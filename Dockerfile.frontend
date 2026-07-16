@@ -1,5 +1,5 @@
 # ==============================================================================
-# Dockerfile - Frontend Streamlit
+# Dockerfile - Frontend Streamlit (Produção)
 # ==============================================================================
 FROM python:3.11-slim
 
@@ -8,20 +8,18 @@ LABEL description="Frontend Streamlit para análise de crédito e KYC"
 
 WORKDIR /app
 
-# Instala apenas as dependências necessárias para o frontend
+# Instala apenas as dependências do frontend
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir streamlit==1.41.1 requests==2.32.3
+    pip install --no-cache-dir streamlit>=1.41.0 requests>=2.32.0
 
-# Copia apenas o frontend
+# Copia o frontend
 COPY src/frontend/ ./src/frontend/
 
-# Configuração do Streamlit (desabilita telemetria e configura server)
-RUN mkdir -p ~/.streamlit && \
-    echo '[general]\nemail = ""\n' > ~/.streamlit/credentials.toml && \
-    echo '[server]\nheadless = true\nenableCORS = false\nenableXsrfProtection = false\nport = 8501\n' > ~/.streamlit/config.toml
+# Configura o Streamlit para rodar headless sem telemetria
+RUN mkdir -p /root/.streamlit && \
+    echo '[general]\nemail = ""\n' > /root/.streamlit/credentials.toml && \
+    printf '[server]\nheadless = true\nenableCORS = false\nenableXsrfProtection = false\nport = 8501\naddress = "0.0.0.0"\n\n[browser]\ngatherUsageStats = false\n' > /root/.streamlit/config.toml
 
-# Expõe a porta do Streamlit
 EXPOSE 8501
 
-# Comando de inicialização do Streamlit
-CMD ["streamlit", "run", "src/frontend/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+CMD ["streamlit", "run", "src/frontend/app.py"]

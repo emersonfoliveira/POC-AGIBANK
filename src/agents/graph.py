@@ -131,10 +131,22 @@ Escopo válido: análise de crédito, onboarding, KYC, consulta de CPF, abertura
     
     # Tenta fazer o parse do JSON retornado pelo LLM
     try:
+        # langchain-google-genai v4 pode retornar content como lista de partes
+        raw_content = response.content
+        if isinstance(raw_content, list):
+            # Extrai o texto de cada parte da lista
+            text_parts = []
+            for part in raw_content:
+                if isinstance(part, dict):
+                    text_parts.append(part.get("text", ""))
+                elif isinstance(part, str):
+                    text_parts.append(part)
+            raw_content = " ".join(text_parts)
+
         # Remove possíveis blocos de markdown (```json ... ```)
-        json_text = re.sub(r"```(?:json)?\n?(.*?)\n?```", r"\1", response.content, flags=re.DOTALL)
+        json_text = re.sub(r"```(?:json)?\n?(.*?)\n?```", r"\1", raw_content, flags=re.DOTALL)
         resultado = json.loads(json_text.strip())
-    except (json.JSONDecodeError, AttributeError):
+    except (json.JSONDecodeError, AttributeError, TypeError):
         # Em caso de falha no parse, assume válido para não bloquear indevidamente
         resultado = {"valido": True, "cpf_detectado": None, "motivo": "ok"}
 

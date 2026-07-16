@@ -7,8 +7,9 @@ version: "3.9"
 #   - api: Backend FastAPI (porta 8000)
 #   - frontend: Interface Streamlit (porta 8501)
 #
-# Para iniciar: docker-compose up --build
-# Para encerrar: docker-compose down
+# Para iniciar:  docker compose up --build
+# Para parar:    docker compose down
+# Ver logs:      docker compose logs -f
 # ==============================================================================
 
 services:
@@ -30,14 +31,14 @@ services:
       - API_HOST=0.0.0.0
       - API_PORT=8000
     volumes:
-      # Monta o diretório /docs para que o RAG leia as políticas de compliance
+      # Monta /docs para o RAG ler as políticas de compliance sem rebuild
       - ./docs:/app/docs:ro
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
-      interval: 30s
+      interval: 15s
       timeout: 10s
-      retries: 3
-      start_period: 20s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
     networks:
       - kyc_network
@@ -52,10 +53,8 @@ services:
     container_name: kyc_fraud_frontend
     ports:
       - "8501:8501"
-    env_file:
-      - .env
     environment:
-      # Aponta o frontend para a API dentro da rede Docker
+      # Comunica com a API pelo nome do serviço dentro da rede Docker
       - API_URL=http://api:8000
     depends_on:
       api:
@@ -65,7 +64,7 @@ services:
       - kyc_network
 
 # ==============================================================================
-# Rede interna Docker para comunicação entre os serviços
+# Rede interna Docker
 # ==============================================================================
 networks:
   kyc_network:
